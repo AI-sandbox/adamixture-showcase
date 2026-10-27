@@ -142,7 +142,7 @@ h5.case-title {
   border-bottom: 1px dashed #e9ecef;
 }
 
-.case-authors, .case-venue {
+.case-authors, .case-institution, .case-venue {
   font-size: 0.95rem;
   color: #495057;
   margin-bottom: 0.5rem;
