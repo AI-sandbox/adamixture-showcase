@@ -7,19 +7,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxImg = document.getElementById('lightbox-image');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.getElementById('lightbox-close');
-  const imgDarlingtonia = document.getElementById('img-darlingtonia');
+  const zoomableImages = document.querySelectorAll('.img-zoomable');
 
   // Lightbox handlers
-  if (imgDarlingtonia && lightbox && lightboxImg) {
-    imgDarlingtonia.addEventListener('click', () => {
-      lightboxImg.src = imgDarlingtonia.src;
-      lightboxCaption.textContent = 'Estimated individual ancestry proportions for Darlingtonia californica (ADAMIXTURE K=3, K=4 supported by 5-fold CV)';
-      lightbox.classList.add('active');
+  if (lightbox && lightboxImg) {
+    zoomableImages.forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        const captionEl = img.parentElement ? img.parentElement.querySelector('.caption') : null;
+        lightboxCaption.textContent = captionEl ? captionEl.textContent.trim().replace(/^Figure:\s*/i, '') : img.alt;
+        lightbox.classList.add('active');
+      });
     });
 
-    lightboxClose.addEventListener('click', () => {
-      lightbox.classList.remove('active');
-    });
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+      });
+    }
 
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) {
